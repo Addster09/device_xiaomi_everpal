@@ -18,6 +18,7 @@ from extract_utils.main import (
     ExtractUtilsModule,
 )
 
+
 namespace_imports = [
     'hardware/mediatek',
     'hardware/mediatek/libmtkperf_client',
@@ -28,7 +29,13 @@ def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
 
 lib_fixups: lib_fixups_user_type = {
-    **lib_fixups
+    **lib_fixups,
+    (
+        'libteecli',
+        'vendor.xiaomi.hardware.fx.tunnel@1.0',
+        'libmtkares',
+        'libcares_naptr',
+    ): lib_fixup_remove,
 }
 
 blob_fixups: blob_fixups_user_type = {
@@ -39,8 +46,6 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libavservices_minijail_vendor.so', 'libavservices_minijail.so'),
     ('vendor/bin/hw/android.hardware.neuralnetworks@1.3-service-mtk-neuron', 'vendor/lib/libnvram.so', 'vendor/lib64/libnvram.so', 'vendor/lib64/libsysenv.so'): blob_fixup()
         .add_needed('libbase_shim.so'),
-    'vendor/bin/hw/mtkfusionrild': blob_fixup()
-        .add_needed('libutils-v32.so'),
     ('vendor/bin/mnld', 'vendor/lib64/libaalservice.so', 'vendor/lib64/libcam.utils.sensorprovider.so'): blob_fixup()
         .replace_needed('libsensorndkbridge.so', 'android.hardware.sensors@1.0-convert-shared.so'),
     'vendor/etc/init/android.hardware.media.c2@1.2-mediatek-64b.rc': blob_fixup()
@@ -49,6 +54,12 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('start', 'enable'),
     'vendor/etc/vintf/manifest/manifest_media_c2_V1_2_default.xml': blob_fixup()
         .regex_replace('1.1', '1.2'),
+    ('vendor/lib64/libmtk-ril.so', 'vendor/lib64/libmtkmipc-ril.so'): blob_fixup()
+        .remove_needed('libmtkares.so')
+        .remove_needed('libcares_naptr.so'),
+    ('vendor/lib64/hw/fingerprint.fpc.default.so'): blob_fixup()
+        .remove_needed('libteecli.so')
+        .remove_needed('vendor.xiaomi.hardware.fx.tunnel@1.0.so'),
     'vendor/lib64/hw/audio.primary.mt6833.so' : blob_fixup()
         .add_needed('libstagefright_foundation-v33.so')
         .replace_needed('libalsautils.so', 'libalsautils.mt6833.so'),

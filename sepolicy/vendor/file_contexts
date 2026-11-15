@@ -1,6 +1,9 @@
 # Audio
 /mnt/vendor/persist/audio/us_cal_v2                                                                              u:object_r:mtk_audiohal_data_file:s0
 
+# NVRAM / MAC
+/data/vendor/mac_addr(/.*)?                                                                                      u:object_r:nvram_data_file:s0
+
 # Batterysecret
 /(vendor|system/vendor)/bin/batterysecret                                                                        u:object_r:batterysecret_exec:s0
 

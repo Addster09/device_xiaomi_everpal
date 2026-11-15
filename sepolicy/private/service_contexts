@@ -1,0 +1,2 @@
+vendor.mediatek.hardware.mtkradioex.dch.IMtkRadioExDc/slot1    u:object_r:hal_radio_service:s0
+vendor.mediatek.hardware.mtkradioex.dch.IMtkRadioExDc/slot2    u:object_r:hal_radio_service:s0

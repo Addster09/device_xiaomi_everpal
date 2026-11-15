@@ -1,0 +1,3 @@
+set_prop(nvram_daemon, vendor_mtk_radio_prop)
+set_prop(nvram_daemon, vendor_mtk_service_nvram_restore_prop)
+set_prop(nvram_daemon, vendor_mtk_service_nvram_init_prop)

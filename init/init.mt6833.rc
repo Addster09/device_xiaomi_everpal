@@ -245,6 +245,7 @@ on post-fs-data
     mkdir /data/vendor/mac_addr
     chown root system /data/vendor/mac_addr
     chmod 0744 /data/vendor/mac_addr
+    restorecon /data/vendor/mac_addr
     # -ExtB HONGMI-85188,jiyanan.wt,Add,20210609,Create mac_addr mount point
 
     # Set SELinux security contexts on upgrade or policy update.
@@ -940,3 +941,10 @@ on property:sys.boot_completed=1
     restart android-hardware-media-c2-hal-1-2
     # Enable ZRAM on boot_complete
     swapon_all /vendor/etc/fstab.mt6833
+
+# NVRAM restore triggers for ccci_mdinit
+on property:vendor.service.nvram_init=Ready
+    setprop vendor.service.nvram_restore Ready
+
+on property:init.svc.nvram_daemon=stopped
+    setprop vendor.service.nvram_restore Ready

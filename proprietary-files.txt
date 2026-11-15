@@ -1009,8 +1009,8 @@ vendor/firmware/mt6635_fm_v1_coeff.bin
 vendor/firmware/mt6635_fm_v1_patch.bin
 
 # Fingerprint
-vendor/lib64/hw/fingerprint.fpc.so:vendor/lib64/hw/fingerprint.fpc.default.so;FIX_SONAME
-vendor/lib64/hw/fingerprint.goodix.so:vendor/lib64/hw/fingerprint.goodix.default.so;FIX_SONAME
+vendor/lib64/hw/fingerprint.fpc.so:vendor/lib64/hw/fingerprint.fpc.default.so;FIX_SONAME;TRYSRCFIRST
+vendor/lib64/hw/fingerprint.goodix.so:vendor/lib64/hw/fingerprint.goodix.default.so;FIX_SONAME;TRYSRCFIRST
 vendor/lib64/libgf_ca.so
 vendor/lib64/libgf_hal.so
 vendor/lib64/libgoodixhwfingerprint.so
@@ -1230,7 +1230,6 @@ vendor/lib64/vendor.mediatek.hardware.apuware.utils@2.0.so
 vendor/bin/ccci_mdinit
 vendor/bin/ccci_rpcd
 vendor/bin/gsm0710muxd
-vendor/bin/hw/mtkfusionrild
 vendor/etc/ecc_list.xml
 vendor/etc/ecc_list_OP01.xml
 vendor/etc/ecc_list_OP02.xml
@@ -1244,7 +1243,6 @@ vendor/etc/ecc_list_preference.xml
 vendor/etc/init/gsm0710muxd.rc
 vendor/etc/init/init.cccimdinit.rc
 vendor/etc/init/init.cccirpcd.rc
-vendor/etc/init/mtkrild.rc
 vendor/etc/special_pws_channel.xml
 vendor/etc/vendor-apns-conf.xml
 vendor/etc/virtual-spn-conf-by-efgid1.xml
@@ -1255,36 +1253,57 @@ vendor/lib/libaedv.so
 vendor/lib/libmtkcutils.so
 vendor/lib/libmtkproperty.so
 vendor/lib/libmtkrillog.so
-vendor/lib64/libcares_naptr.so
+vendor/lib64/libcapctrl.so
 vendor/lib64/libcarrierconfig.so
 vendor/lib64/libccci_util.so
-vendor/lib64/libmipc.so
 vendor/lib64/libmnetlink_v104.so
-vendor/lib64/libmtk-fusion-ril-prop-vsim.so
-vendor/lib64/libmtk-ril.so
-vendor/lib64/libmtkares.so
 vendor/lib64/libmtkconfig.so
 vendor/lib64/libmtkconfigutils.so
 vendor/lib64/libmtkcutils.so
 vendor/lib64/libmtkhardware_legacy.so
-vendor/lib64/libmtkmipc-ril.so
 vendor/lib64/libmtknetcap.so
 vendor/lib64/libmtknetutils.so
 vendor/lib64/libmtkproperty.so
 vendor/lib64/libmtkrillog.so
-vendor/lib64/libmtkrilutils.so
 vendor/lib64/libmtksysutils.so
 vendor/lib64/libmtktinyxml.so
-vendor/lib64/libmtkutils.so
 vendor/lib64/libratconfig.so
-vendor/lib64/librilfusion.so
 vendor/lib64/libstorage_otp.so
 vendor/lib64/libsysenv.so
 vendor/lib64/libtrm.so
-vendor/lib64/libvia-ril.so
-vendor/lib64/libviamipc-ril.so
 vendor/lib64/libwpfa.so
-vendor/lib64/vendor.mediatek.hardware.mtkradioex@3.0.so
+
+# Radio - from gold missi-user 15 AP3A.240905.015.A2 OS3.0.6.0.VNQMIXM release-keys
+vendor/bin/hw/mtkfusionrild|cb00a3fa4882f1c8694209a9d72cb415bf542f1d
+vendor/etc/init/mtkrild.rc|c9a05eb175cead51f9d83634d7395a5c692ae3b6
+vendor/lib64/libmipc.so|e75650b71e0de3f6680def8ab84af5baeb10035e
+vendor/lib64/libmtk-fusion-ril-prop-vsim.so|d3463b5081f7d0b89e54ef890f8ec7e42b92cad8
+vendor/lib64/libmtk-ril.so|a10315f48048d54f784c7f626356d5f1c4ea558a
+vendor/lib64/libmtkmipc-ril.so|71db6b3672dbd71fdda085bdd08df9c595af00a8
+vendor/lib64/libmtkrilutils.so|bde7fa2b8389dd2020ee72afc369ec11561ebea2
+vendor/lib64/libmtkutils.so|2baee2d3daebd49a06abbfe6925d7965652f8326
+vendor/lib64/librilfusion.so|2035882aed5174758ed3ff49115d209965387df3
+vendor/lib64/libvia-ril.so|15d74f5db9b6c7d27b02f252dcb9a00419e702ac
+vendor/lib64/libviamipc-ril.so|82736db4e81bb28fb7ba975071126538d3ff1aef
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.assist-V2-ndk.so|0fa2e5f6e74fa166ed8856606870d9736726cbe1
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.atci-V1-ndk.so|fdad8743f9336f4d7ba45ddd225b40a618354082
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.cap-V1-ndk.so|17bd023348e1f204f74521fa63b8fddfa58da1f2
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.data-V3-ndk.so|f551fc5e359d8ef8340388419eda243590afc0a8
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.dch-V2-ndk.so|b48097649916cb900af5191cbaa9331efe9f4ac4
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.em-V1-ndk.so|eda5fb0a7a1c899bec5c910f4d958e90b52cac5e
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.ims-V2-ndk.so|4a94d159446506c96811bf65bf3972c46e404dc4
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.messaging-V1-ndk.so|99390f8a653391655b6a24daa8a77fa9b2ab6afb
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.modem-V3-ndk.so|cc8087b15c6bb00fcbfbd7a4f5a3e58973b6b2e4
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.mwi-V1-ndk.so|82ac7bba7a652d3deca6282cba4281a4594b8152
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.network-V1-ndk.so|be5edff61ed45fe1e8658f21efb611fca712b712
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.rcs-V2-ndk.so|5484c24c784676ff3ce100ff8e3b3d6fecd51726
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.rsu-V1-ndk.so|0db69f8be8cae271a77bb22fc9178ad0ab72ad66
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.se-V1-ndk.so|4bc0426058d364f453230a87a0bae22e8a4e4ac5
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.sim-V1-ndk.so|1614c160ace7dc093c9d6a954287ca82a93a6097
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.sim-V2-ndk.so|a601ced0eeb8e67093485185923fdf9e5d63eecd
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.smartratswitch-V1-ndk.so|00fcc94d81cfc42480735f27b3128ec0271157a3
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.voice-V1-ndk.so|3fafcf302f5d168ca28abdc285281ee82b11bdfa
+vendor/lib64/vendor.mediatek.hardware.netdagent-V1-ndk.so|d7071bca65522c3276f90d98bbc287ad19229bb2
 
 # Sensors
 vendor/etc/elliptic_sensor.xml
