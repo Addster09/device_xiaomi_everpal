@@ -1,11 +1,7 @@
 # Thermal init for MT6833
 
-on fs
-    mkdir /data/vendor/.tp/ 0775 system system
-    mkdir /data/vendor/thermal 0771 root system
-    mkdir /data/vendor/thermal/config 0771 root system
-
 on post-fs-data
+    mkdir /data/vendor/.tp/ 0775 system system
     mkdir /data/vendor/thermal 0771 root system
     mkdir /data/vendor/thermal/config 0771 root system
     chown system system /sys/class/thermal/thermal_message/sconfig
