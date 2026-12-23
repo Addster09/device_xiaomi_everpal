@@ -59,6 +59,16 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('c2-mediatek', 'c2-mediatek-64b'),
     'vendor/etc/init/android.hardware.neuralnetworks@1.3-service-mtk-neuron.rc': blob_fixup()
         .regex_replace('start', 'enable'),
+    'vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-extended-seccomp-policy': blob_fixup()
+        .add_line_if_missing('sysinfo: 1')
+        .add_line_if_missing('fcntl: 1')
+        .add_line_if_missing('sendto: 1')
+        .add_line_if_missing('sendmsg: 1')
+        .add_line_if_missing('epoll_create1: 1')
+        .add_line_if_missing('epoll_ctl: 1')
+        .add_line_if_missing('epoll_pwait: 1')
+        .add_line_if_missing('sched_get_priority_max: 1')
+        .add_line_if_missing('sched_get_priority_min: 1'),
     ('vendor/lib64/libmtk-ril.so', 'vendor/lib64/libmtkmipc-ril.so'): blob_fixup()
         .remove_needed('libmtkares.so')
         .remove_needed('libcares_naptr.so'),

@@ -1176,7 +1176,7 @@ vendor/lib64/libformatter.so
 # Media (Codec2) - from gold missi-user 15 AP3A.240905.015.A2 OS3.0.6.0.VNQMIXM release-keys
 vendor/bin/hw/android.hardware.media.c2-mediatek-64b|f4c50b400f0df23049f5f0efc450bbcc79042111
 vendor/etc/init/android.hardware.media.c2-mediatek.rc:vendor/etc/init/android.hardware.media.c2-mediatek-64b.rc|1ffe1a49a2c75669610e620b3c380f27db5f739a|13fc83667fcc3c7d82bbd5dd8bcb4b28bf92c675
-vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-extended-seccomp-policy|880d724985614626dfd3bc64f2bde1b32e9b5268
+vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-extended-seccomp-policy|880d724985614626dfd3bc64f2bde1b32e9b5268|5e6b1ddaa91bbe21808efe1250dfc0c11d1a5ffb
 vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-mediatek-seccomp-policy|cd921bca315b72af91703978dd0d536325f1278a
 vendor/etc/vintf/manifest/manifest_media_c2_default.xml|949caf76ef5a13b32f0bc4c5b8aebadb08215ca3
 vendor/lib64/libcodec2_fsr.so|e64a21f787aef2c7c7c49ff31323976bfeeae026|852c70ac0ff87112cd024f6286deaffcd6dbf6a1
