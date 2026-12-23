@@ -10,3 +10,15 @@ cc_library_shared {
     srcs: ["dpframework_shim.S"],
     shared_libs: ["libdpframework"],
 }
+
+cc_library_shared {
+    name: "libgpu_aux_shim",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: ["gpu_aux_shim.c"],
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+    ],
+}

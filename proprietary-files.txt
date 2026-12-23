@@ -1063,17 +1063,10 @@ vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service
 vendor/etc/init/android.hardware.graphics.allocator@4.0-service-mediatek.rc
 vendor/etc/init/vendor.mediatek.hardware.pq@2.2-service.rc
 vendor/lib64/arm.graphics-V1-ndk_platform.so
-vendor/lib64/egl/libGLES_mali.so
-vendor/lib64/egl/libGLES_meow.so
-vendor/lib64/egl/libMEOW_data.so
-vendor/lib64/egl/libMEOW_gift.so
-vendor/lib64/egl/libMEOW_qt.so
-vendor/lib64/egl/libMEOW_trace.so
 vendor/lib64/hw/android.hardware.graphics.allocator@4.0-impl-mediatek.so
 vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so
 vendor/lib64/hw/hwcomposer.mt6833.so:vendor/lib64/hw/hwcomposer.mtk_common.so;FIX_SONAME
 vendor/lib64/hw/vendor.mediatek.hardware.pq@2.13-impl.so
-vendor/lib64/hw/vulkan.mali.so
 vendor/lib64/libDefaultFpsActor.so
 vendor/lib64/libFrameRecord.so
 vendor/lib64/libNoFpsActor.so
@@ -1084,9 +1077,7 @@ vendor/lib64/libaalservice.so
 vendor/lib64/libcomposer_ext.so
 vendor/lib64/libdre.so
 vendor/lib64/libgamehdr.so
-vendor/lib64/libged.so
 vendor/lib64/libgpu_aux.so
-vendor/lib64/libgpud.so
 vendor/lib64/libgralloc_extra.so
 vendor/lib64/libgralloc_metadata.so
 vendor/lib64/libgralloctypes_mtk.so
@@ -1152,6 +1143,17 @@ vendor/lib64/vendor.mediatek.hardware.mms@1.3.so
 vendor/lib64/vendor.mediatek.hardware.mms@1.4.so
 vendor/lib64/vendor.mediatek.hardware.mms@1.5.so
 vendor/lib64/vendor.mediatek.hardware.mms@1.6.so
+
+# Graphics (Mali) - from gold missi-user 15 AP3A.240905.015.A2 OS3.0.6.0.VNQMIXM release-keys
+vendor/lib64/egl/libGLES_mali.so|cb05065f03fda0784934c8c71f66dec5ac27750e|6c1549d6e811c5da148d70a5c5993cb6a60bba78
+vendor/lib64/egl/libGLES_meow.so|a828b51674baeba73f00f481e948d16fee300907
+vendor/lib64/egl/libMEOW_data.so|3e18275fa2ba9ba9bda1d7de14c5501446339beb
+vendor/lib64/egl/libMEOW_gift.so|38bf7f519dc6768f22c98e1ed7d31523df76cc0e
+vendor/lib64/egl/libMEOW_qt.so|173647a3b4d1bf33b2a4e73a30dcfedb71d220fe
+vendor/lib64/egl/libMEOW_trace.so|49fa35e8f2a9e17fca8f98513866e4f46a68748a
+vendor/lib64/hw/vulkan.mali.so|f317d4781c8090287cfb3d0de3ecff4521210b01
+vendor/lib64/libged.so|5f668b5f98c995bc4ea35d4da10b5b03715b10f5
+vendor/lib64/libgpud.so|6d27c3fd402b7239f46307c86b7893595aede782|851c45fb218ebd449cbdfdaa877662435e83c31e
 
 # Media
 vendor/bin/vpud

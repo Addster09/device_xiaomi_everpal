@@ -65,6 +65,9 @@ blob_fixups: blob_fixups_user_type = {
     ('vendor/lib64/hw/fingerprint.fpc.default.so'): blob_fixup()
         .remove_needed('libteecli.so')
         .remove_needed('vendor.xiaomi.hardware.fx.tunnel@1.0.so'),
+    'vendor/lib64/egl/libGLES_mali.so': blob_fixup()
+        .add_needed('libgpu_aux_shim.so')
+        .replace_needed('android.hardware.graphics.common-V5-ndk.so', 'android.hardware.graphics.common-V6-ndk.so'),
     'vendor/lib64/hw/audio.primary.mt6833.so' : blob_fixup()
         .add_needed('libstagefright_foundation-v33.so')
         .replace_needed('libalsautils.so', 'libalsautils.mt6833.so'),
@@ -84,7 +87,7 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('AHardwareBuffer_lock')
         .clear_symbol_version('AHardwareBuffer_release')
         .clear_symbol_version('AHardwareBuffer_unlock'),
-    'vendor/lib64/libcodec2_fsr.so': blob_fixup()
+    ('vendor/lib64/libcodec2_fsr.so', 'vendor/lib64/libgpud.so'): blob_fixup()
         .replace_needed('android.hardware.graphics.common-V5-ndk.so', 'android.hardware.graphics.common-V6-ndk.so'),
     ('vendor/lib64/libcodec2_mtk_vdec.so', 'vendor/lib64/libcodec2_mtk_venc.so'): blob_fixup()
         .add_needed('libdpframework_shim.so'),
