@@ -1128,12 +1128,6 @@ product/priv-app/HotwordEnrollmentOKGoogleRISCV/HotwordEnrollmentOKGoogleRISCV.a
 product/priv-app/HotwordEnrollmentXGoogleRISCV/HotwordEnrollmentXGoogleRISCV.apk
 system_ext/framework/com.android.hotwordenrollment.common.util.jar
 
-# IMS
-vendor/bin/hw/vtservice_hidl
-vendor/etc/init/init.vtservice_hidl.rc
-vendor/lib64/hw/vendor.mediatek.hardware.videotelephony@1.0-impl.so
-vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so
-
 # Keymaster
 vendor/bin/bp_kmsetkey_ca
 vendor/bin/hw/android.hardware.keymaster@4.1-service.beanpod
@@ -1272,6 +1266,41 @@ vendor/lib64/libstorage_otp.so
 vendor/lib64/libsysenv.so
 vendor/lib64/libtrm.so
 vendor/lib64/libwpfa.so
+
+# IMS - from gold missi-user 15 AP3A.240905.015.A2 OS3.0.6.0.VNQMIXM release-keys
+system_ext/bin/vtservice|21e520f34b4c8907272e5844be05718dd6e7db1a
+system_ext/etc/init/init.vtservice.rc|50a2249906edc06059b443513db47a2ddc0490dc
+system_ext/etc/sysconfig/com.mediatek.ims.config.xml|6899a013c6dfd293b616be7dde19b0f1455ce3a6
+system_ext/framework/mediatek-common.jar|59196f4c5d7b5195be6ebfa3d845fc57122d5a51
+system_ext/framework/mediatek-framework.jar|959ba94dd6f7c771251233937d538c18cd2dabff
+system_ext/framework/mediatek-ims-base.jar|22fe952d7d5ec6191c5409a1c6076e99c4187e52
+system_ext/framework/mediatek-ims-common.jar|e990f93721e97dd51dfe85ed2039b8452f6248ee
+system_ext/framework/mediatek-ims-extension-plugin.jar|faac633fafba868f5579cef233188799fa2f1403
+system_ext/framework/mediatek-telecom-common.jar|52e82ee8a6bece35937046d93c446879f80e50d5
+system_ext/framework/mediatek-telephony-base.jar|47446db413583a2051ba286b23dd8d0e9c020b73
+system_ext/framework/mediatek-telephony-common.jar|8d77b27d51b1cfa2538eef2a3ce12256d89fb8db
+system_ext/lib64/libcomutils.so|094b013e5acfe3575d3dc43f29bd73cf72ad0c6b
+system_ext/lib64/libimsma.so|135bd18a42a6b6f2ba229d3bf38994923c9c312b|d86d03f726783ef3b70be0efab244ebc13235084
+system_ext/lib64/libimsma_adapt.so|3c1d51f2203b86c11a0123454986ec41b37e426a
+system_ext/lib64/libimsma_rtp.so|e0378d8e99597eb9bcd3057dcc12f67d370b15e8
+system_ext/lib64/libimsma_socketwrapper.so|0e8cb5f32de6eddfe374ccf149460dfe9850da2c
+system_ext/lib64/libmtk_vt_service.so|0b2804d06b1b990522d33d2f58a55f13670b1d8e
+system_ext/lib64/libmtk_vt_wrapper.so|17a5eb06fe98f65765317ae128cdeeb8acc4f03d
+system_ext/lib64/libsignal.so|b37d2fbc8d7e93b3f377b9f636f1865077aa9718
+system_ext/lib64/libsink.so:system_ext/lib64/libsink-mtk.so;FIX_SONAME|43264556808b29ddf5088ab1eebabfcbb8bfeeb6|70095cc6f19e7fd37a6eb914953c094c7f3ef280
+system_ext/lib64/libsource.so|f16c51f301b75c20d2966620a6f5409a8181ff6b
+system_ext/lib64/libvcodec_cap.so|859bc26c76fcd046ef12dc8fb9b3271a0f1c6c8a
+system_ext/lib64/libvcodec_capenc.so|415f9bb9b523089d1a640d261479f561e9ef12a1
+system_ext/lib64/libvt_avsync.so|14938835ae9c9d070796988b9cc719247bd9b9da
+system_ext/lib64/vendor.mediatek.hardware.videotelephony-V1-ndk.so|797ce5497a2a5e032f0ec054f6d158b43a8c82e8
+system_ext/lib64/vendor.mediatek.hardware.videotelephony@1.0.so|2e343a53014720feb73246adcd787bdd748ed54a
+system_ext/priv-app/ImsService/ImsService.apk|f2c0851955154fbf5919775fc5203f33f0c2abbe
+vendor/bin/hw/vtservice_aidl|073e12775293a170ce4d5b9b7abb508590d5232e
+vendor/bin/ipsec_mon|210aac07ce8dab9addddde410743c58423eea211
+vendor/etc/init/init.vtservice_aidl.rc|b213670f1233b2bb585adde523e37856c2750705
+vendor/etc/init/ipsec_mon.rc|dc059be88fef0fbdfb6ba1b049bd9e6c6b140269
+vendor/lib64/hw/vendor.mediatek.hardware.videotelephony-impl.so|43db05c19eb5b22204001c9f98145d8e0bc28030
+vendor/lib64/vendor.mediatek.hardware.videotelephony-V1-ndk.so;MODULE_SUFFIX=_vendor|7a79b06c3573250c6c8618378d157377a178e7e4
 
 # Radio - from gold missi-user 15 AP3A.240905.015.A2 OS3.0.6.0.VNQMIXM release-keys
 vendor/bin/hw/mtkfusionrild|cb00a3fa4882f1c8694209a9d72cb415bf542f1d
