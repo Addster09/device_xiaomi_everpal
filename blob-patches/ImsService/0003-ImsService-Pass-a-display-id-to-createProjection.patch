@@ -1,0 +1,49 @@
+From 1b2ccdf5c3ff8b72a900172e8c486c527b549e00 Mon Sep 17 00:00:00 2001
+From: anasvhora284 <vhoraayaz8@gmail.com>
+Date: Wed, 23 Dec 2026 16:42:38 +0530
+Subject: [PATCH 3/3] ImsService: Pass a display id to createProjection()
+
+Android 16 IMediaProjectionManager.createProjection() takes a fifth
+argument. Pass the default display (0); without it VT screen sharing
+throws NoSuchMethodError.
+---
+ .../ims/internal/VTSource$DeviceHandler.smali    | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/smali/com/mediatek/ims/internal/VTSource$DeviceHandler.smali b/smali/com/mediatek/ims/internal/VTSource$DeviceHandler.smali
+index 8ae35aa..595d2cf 100644
+--- a/smali/com/mediatek/ims/internal/VTSource$DeviceHandler.smali
++++ b/smali/com/mediatek/ims/internal/VTSource$DeviceHandler.smali
+@@ -3869,7 +3869,7 @@
+ .end method
+ 
+ .method private prepareShareScreen()V
+-    .locals 19
++    .locals 25
+     .annotation system Ldalvik/annotation/Throws;
+         value = {
+             Ljava/io/IOException;,
+@@ -3952,7 +3952,19 @@
+ 
+     const/4 v6, 0x0
+ 
+-    invoke-interface {v2, v4, v5, v6, v6}, Landroid/media/projection/IMediaProjectionManager;->createProjection(ILjava/lang/String;IZ)Landroid/media/projection/IMediaProjection;
++    move-object/from16 v19, v2
++
++    move/from16 v20, v4
++
++    move-object/from16 v21, v5
++
++    move/from16 v22, v6
++
++    move/from16 v23, v6
++
++    const/16 v24, 0x0
++
++    invoke-interface/range {v19 .. v24}, Landroid/media/projection/IMediaProjectionManager;->createProjection(ILjava/lang/String;IZI)Landroid/media/projection/IMediaProjection;
+ 
+     move-result-object v3
+ 
+-- 
+2.43.0
+
