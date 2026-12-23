@@ -16,6 +16,11 @@ ro.fm.seek_lev=4
 ro.fm.seek_space=1
 ro.fm.short_ana_sup=1
 
+# IMS
+persist.dbg.volte_avail_ovr=1
+persist.dbg.vt_avail_ovr=1
+persist.dbg.wfc_avail_ovr=1
+
 # Variant properties
 import /product/etc/props/${ro.boot.board_id}.prop
 

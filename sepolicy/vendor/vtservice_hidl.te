@@ -1,0 +1,4 @@
+binder_use(vtservice_hidl)
+add_service(vtservice_hidl, mtk_hal_videotelephony_service)
+
+allow vtservice mtk_hal_videotelephony_service:service_manager find;

@@ -142,11 +142,14 @@ ro.vendor.smvr.p2batch.vga=16
 
 # IMS
 persist.vendor.anr.enhancement=0
+persist.vendor.ims_support=1
 persist.vendor.mtk.volte.enable=1
 persist.vendor.mtk_ct_volte_support=3
 persist.vendor.mtk_dynamic_ims_switch=1
 persist.vendor.mtk_wfc_support=1
+persist.vendor.vilte_support=1
 persist.vendor.viwifi_support=1
+persist.vendor.volte_support=1
 ro.vendor.md_auto_setup_ims=1
 ro.vendor.mtk_data_config=1
 
@@ -172,7 +175,6 @@ ro.lmk.kill_heaviest_task=false
 ro.sys.fw.bg_apps_limit=64
 
 # Media
-debug.mediatek.disp_decompress=1
 debug.stagefright.c2inputsurface=-1
 media.c2.dmabuf.padding=512
 media.stagefright.thumbnail.prefer_hw_codecs=true
@@ -196,7 +198,6 @@ ro.vendor.mediatek.platform=MT6833
 # Radio
 persist.radio.multisim.config=dsds
 persist.vendor.factory.GB2312=yes
-persist.vendor.md_c2k_cap_dep_check=0
 persist.vendor.mims_support=2
 persist.vendor.mtk_sim_switch_policy=2
 persist.vendor.radio.fd.counter=150
@@ -256,14 +257,12 @@ ro.surface_flinger.force_hwc_copy_for_virtual_displays=true
 ro.surface_flinger.has_wide_color_display=true
 ro.surface_flinger.primary_display_orientation=ORIENTATION_0
 ro.surface_flinger.protected_contents=true
-ro.surface_flinger.protected_contents=true
 ro.surface_flinger.set_idle_timer_ms=5000
 ro.surface_flinger.set_touch_timer_ms=5000
 ro.surface_flinger.supports_background_blur=1
 ro.surface_flinger.use_color_management=true
 ro.surface_flinger.use_content_detection_for_refresh_rate=true
 debug.sf.enable_transaction_tracing=false
-debug.sf.latch_unsignaled=true
 ro.surface_flinger.use_vr_flinger=false
 debug.renderengine.blur_algorithm=kawase2
 
