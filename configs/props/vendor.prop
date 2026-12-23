@@ -177,6 +177,7 @@ ro.sys.fw.bg_apps_limit=64
 # Media
 debug.stagefright.c2inputsurface=-1
 media.c2.dmabuf.padding=512
+media.c2.hal.selection=aidl
 media.stagefright.thumbnail.prefer_hw_codecs=true
 persist.vendor.md_c2k_cap_dep_check=0
 ro.vendor.jpeg_decode_sw_opt=1

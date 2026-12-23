@@ -1169,19 +1169,22 @@ vendor/lib64/AVCSecureVdecCA.so
 vendor/lib64/HEVCSecureVdecCA.so
 vendor/lib64/VP9SecureVdecCA.so
 vendor/lib64/libAVCSecureVencCA.so
-
-# Media (Codec2)
-vendor/bin/hw/android.hardware.media.c2@1.2-mediatek-64b
-vendor/etc/init/android.hardware.media.c2@1.2-mediatek.rc:vendor/etc/init/android.hardware.media.c2@1.2-mediatek-64b.rc
-vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-extended-seccomp-policy
-vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-mediatek-seccomp-policy
-vendor/etc/vintf/manifest/manifest_media_c2_V1_1_default.xml:vendor/etc/vintf/manifest/manifest_media_c2_V1_2_default.xml
-vendor/lib64/libcodec2_mtk_c2store.so
-vendor/lib64/libcodec2_mtk_vdec.so
-vendor/lib64/libcodec2_mtk_venc.so
-vendor/lib64/libcodec2_vpp_qt_plugin.so
-vendor/lib64/libcodec2_vpp_rs_plugin.so
 vendor/lib64/libformatter.so
+
+# Media (Codec2) - from gold missi-user 15 AP3A.240905.015.A2 OS3.0.6.0.VNQMIXM release-keys
+vendor/bin/hw/android.hardware.media.c2-mediatek-64b|f4c50b400f0df23049f5f0efc450bbcc79042111
+vendor/etc/init/android.hardware.media.c2-mediatek.rc:vendor/etc/init/android.hardware.media.c2-mediatek-64b.rc|1ffe1a49a2c75669610e620b3c380f27db5f739a|13fc83667fcc3c7d82bbd5dd8bcb4b28bf92c675
+vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-extended-seccomp-policy|880d724985614626dfd3bc64f2bde1b32e9b5268
+vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-mediatek-seccomp-policy|cd921bca315b72af91703978dd0d536325f1278a
+vendor/etc/vintf/manifest/manifest_media_c2_default.xml|949caf76ef5a13b32f0bc4c5b8aebadb08215ca3
+vendor/lib64/libcodec2_fsr.so|e64a21f787aef2c7c7c49ff31323976bfeeae026|852c70ac0ff87112cd024f6286deaffcd6dbf6a1
+vendor/lib64/libcodec2_mtk_c2store.so|8b0f11da8384347989cb5c3b45f693255e7a2f8f
+vendor/lib64/libcodec2_mtk_vdec.so|85ac194c4115d0fa3af50ebf3388c51f7d003d40|70dc5e12b430ae1076ae94ae6f08d97339041085
+vendor/lib64/libcodec2_mtk_venc.so|db7dbccfa5a4bfc5064671e9760852b5ae95a5a9|71417ba0c31ba2f4350cb39394d3fa2fae0b1be6
+vendor/lib64/libcodec2_vpp_fa_plugin.so|4fd8563659c342638f6b29276b982a61ecd5d163
+vendor/lib64/libcodec2_vpp_mi_plugin.so|e997df644105fa989fd9a07f23e4fbd49daaef8b
+vendor/lib64/libcodec2_vpp_qt_plugin.so|616a07fba9d7e5d632e36ebcb07a33206186638e
+vendor/lib64/libcodec2_vpp_rs_plugin.so|fd1376684f6d059597595d83a165ed665a782606
 
 # NVRAM
 vendor/bin/hw/vendor.mediatek.hardware.nvram@1.1-service

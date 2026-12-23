@@ -29,3 +29,6 @@
 
 # Video telephony
 /(vendor|system/vendor)/bin/hw/vtservice_aidl                                                                    u:object_r:vtservice_hidl_exec:s0
+
+# Media
+/(vendor|system/vendor)/bin/hw/android\.hardware\.media\.c2-mediatek-64b                                         u:object_r:mtk_hal_c2_exec:s0

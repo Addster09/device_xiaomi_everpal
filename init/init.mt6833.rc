@@ -938,7 +938,7 @@ on init
     symlink /dev/block/platform/bootdevice /dev/block/bootdevice
 
 on property:sys.boot_completed=1
-    restart android-hardware-media-c2-hal-1-2
+    restart android-hardware-media-c2-hal
     # Enable ZRAM on boot_complete
     swapon_all /vendor/etc/fstab.mt6833
 
