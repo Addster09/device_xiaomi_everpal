@@ -1016,11 +1016,12 @@ vendor/lib64/libgf_hal.so
 vendor/lib64/libgoodixhwfingerprint.so
 
 # Fuelgauge
-vendor/bin/fuelgauged
 vendor/bin/fuelgauged_nvram
 vendor/etc/init/fuelgauged_init.rc
 vendor/etc/init/fuelgauged_nvram_init.rc
-vendor/lib/libfgauge_gm30.so
+
+# Fuelgauge - from gold missi_phone_global-user 14 UP1A.231005.007 V816.0.15.0.UNQMIXM release-keys
+vendor/lib64/libfgauge_gm30.so|719222cb62fb5320d37f648b2c71b86c7645b2c8
 
 # GNSS
 vendor/bin/hw/android.hardware.gnss-service.mediatek
