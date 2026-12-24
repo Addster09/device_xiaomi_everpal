@@ -333,6 +333,9 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/mediatek/libmtkperf_client \
     hardware/xiaomi
 
+# Init
+$(call soong_config_set,libinit,vendor_init_lib,//$(LOCAL_PATH)/libinit:init_everpal)
+
 # Thermal
 PRODUCT_PACKAGES += \
     android.hardware.thermal-service.mediatek
