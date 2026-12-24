@@ -150,8 +150,8 @@
       "Name": "DRAMOppMin",
       "Path": "/proc/perfmgr/boost_ctrl/dram_ctrl/ddr",
       "Values": [
-        "1",
         "0",
+        "1",
         "-1"
       ],
       "ResetOnInit": true
@@ -339,7 +339,7 @@
       "PowerHint": "INTERACTION",
       "Node": "DRAMOppMin",
       "Duration": 0,
-      "Value": "0"
+      "Value": "1"
     },
     {
       "PowerHint": "INTERACTION",
@@ -411,7 +411,7 @@
       "PowerHint": "LAUNCH",
       "Node": "DRAMOppMin",
       "Duration": 3000,
-      "Value": "1"
+      "Value": "0"
     },
     {
       "PowerHint": "LAUNCH",
