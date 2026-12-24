@@ -25,4 +25,4 @@ persist.dbg.wfc_avail_ovr=1
 import /product/etc/props/${ro.boot.board_id}.prop
 
 # eBPF
-ro.bpf.kver_override=5.10.199
+ro.bpf.kver_override=5.10.239
