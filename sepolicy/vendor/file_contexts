@@ -32,3 +32,6 @@
 
 # Media
 /(vendor|system/vendor)/bin/hw/android\.hardware\.media\.c2-mediatek-64b                                         u:object_r:mtk_hal_c2_exec:s0
+
+# Graphics
+/(vendor|system/vendor)/lib(64)?/libgpu_aux_shim\.so                                                              u:object_r:same_process_hal_file:s0
