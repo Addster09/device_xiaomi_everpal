@@ -53,7 +53,7 @@ on post-fs-data
 
     # Mishow
     chown system system /sys/class/power_supply/battery/input_suspend
-    chmod 0777 /sys/class/power_supply/battery/input_suspend
+    chmod 0664 /sys/class/power_supply/battery/input_suspend
 
     # For mibokeh use
     mkdir /data/vendor/camera/mibokeh 0776 system camera

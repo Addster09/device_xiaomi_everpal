@@ -19,3 +19,6 @@ allow hal_power_default sysfs_display:file r_file_perms;
 
 # To get/set powerhal state property
 set_prop(hal_power_default, vendor_power_prop)
+
+# To get the thermal headroom from the thermal HAL
+hal_client_domain(hal_power_default, hal_thermal)

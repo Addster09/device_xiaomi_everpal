@@ -1009,18 +1009,19 @@ vendor/firmware/mt6635_fm_v1_coeff.bin
 vendor/firmware/mt6635_fm_v1_patch.bin
 
 # Fingerprint
-vendor/lib64/hw/fingerprint.fpc.so:vendor/lib64/hw/fingerprint.fpc.default.so;FIX_SONAME
-vendor/lib64/hw/fingerprint.goodix.so:vendor/lib64/hw/fingerprint.goodix.default.so;FIX_SONAME
+vendor/lib64/hw/fingerprint.fpc.so:vendor/lib64/hw/fingerprint.fpc.default.so;FIX_SONAME;TRYSRCFIRST
+vendor/lib64/hw/fingerprint.goodix.so:vendor/lib64/hw/fingerprint.goodix.default.so;FIX_SONAME;TRYSRCFIRST
 vendor/lib64/libgf_ca.so
 vendor/lib64/libgf_hal.so
 vendor/lib64/libgoodixhwfingerprint.so
 
 # Fuelgauge
-vendor/bin/fuelgauged
 vendor/bin/fuelgauged_nvram
 vendor/etc/init/fuelgauged_init.rc
 vendor/etc/init/fuelgauged_nvram_init.rc
-vendor/lib/libfgauge_gm30.so
+
+# Fuelgauge - from gold missi_phone_global-user 14 UP1A.231005.007 V816.0.15.0.UNQMIXM release-keys
+vendor/lib64/libfgauge_gm30.so|719222cb62fb5320d37f648b2c71b86c7645b2c8
 
 # GNSS
 vendor/bin/hw/android.hardware.gnss-service.mediatek
@@ -1062,17 +1063,10 @@ vendor/bin/hw/vendor.mediatek.hardware.pq@2.2-service
 vendor/etc/init/android.hardware.graphics.allocator@4.0-service-mediatek.rc
 vendor/etc/init/vendor.mediatek.hardware.pq@2.2-service.rc
 vendor/lib64/arm.graphics-V1-ndk_platform.so
-vendor/lib64/egl/libGLES_mali.so
-vendor/lib64/egl/libGLES_meow.so
-vendor/lib64/egl/libMEOW_data.so
-vendor/lib64/egl/libMEOW_gift.so
-vendor/lib64/egl/libMEOW_qt.so
-vendor/lib64/egl/libMEOW_trace.so
 vendor/lib64/hw/android.hardware.graphics.allocator@4.0-impl-mediatek.so
 vendor/lib64/hw/android.hardware.graphics.mapper@4.0-impl-mediatek.so
 vendor/lib64/hw/hwcomposer.mt6833.so:vendor/lib64/hw/hwcomposer.mtk_common.so;FIX_SONAME
 vendor/lib64/hw/vendor.mediatek.hardware.pq@2.13-impl.so
-vendor/lib64/hw/vulkan.mali.so
 vendor/lib64/libDefaultFpsActor.so
 vendor/lib64/libFrameRecord.so
 vendor/lib64/libNoFpsActor.so
@@ -1083,9 +1077,7 @@ vendor/lib64/libaalservice.so
 vendor/lib64/libcomposer_ext.so
 vendor/lib64/libdre.so
 vendor/lib64/libgamehdr.so
-vendor/lib64/libged.so
 vendor/lib64/libgpu_aux.so
-vendor/lib64/libgpud.so
 vendor/lib64/libgralloc_extra.so
 vendor/lib64/libgralloc_metadata.so
 vendor/lib64/libgralloctypes_mtk.so
@@ -1128,12 +1120,6 @@ product/priv-app/HotwordEnrollmentOKGoogleRISCV/HotwordEnrollmentOKGoogleRISCV.a
 product/priv-app/HotwordEnrollmentXGoogleRISCV/HotwordEnrollmentXGoogleRISCV.apk
 system_ext/framework/com.android.hotwordenrollment.common.util.jar
 
-# IMS
-vendor/bin/hw/vtservice_hidl
-vendor/etc/init/init.vtservice_hidl.rc
-vendor/lib64/hw/vendor.mediatek.hardware.videotelephony@1.0-impl.so
-vendor/lib64/vendor.mediatek.hardware.videotelephony@1.0.so
-
 # Keymaster
 vendor/bin/bp_kmsetkey_ca
 vendor/bin/hw/android.hardware.keymaster@4.1-service.beanpod
@@ -1158,6 +1144,17 @@ vendor/lib64/vendor.mediatek.hardware.mms@1.4.so
 vendor/lib64/vendor.mediatek.hardware.mms@1.5.so
 vendor/lib64/vendor.mediatek.hardware.mms@1.6.so
 
+# Graphics (Mali) - from gold missi-user 15 AP3A.240905.015.A2 OS3.0.6.0.VNQMIXM release-keys
+vendor/lib64/egl/libGLES_mali.so|cb05065f03fda0784934c8c71f66dec5ac27750e|6c1549d6e811c5da148d70a5c5993cb6a60bba78
+vendor/lib64/egl/libGLES_meow.so|a828b51674baeba73f00f481e948d16fee300907
+vendor/lib64/egl/libMEOW_data.so|3e18275fa2ba9ba9bda1d7de14c5501446339beb
+vendor/lib64/egl/libMEOW_gift.so|38bf7f519dc6768f22c98e1ed7d31523df76cc0e
+vendor/lib64/egl/libMEOW_qt.so|173647a3b4d1bf33b2a4e73a30dcfedb71d220fe
+vendor/lib64/egl/libMEOW_trace.so|49fa35e8f2a9e17fca8f98513866e4f46a68748a
+vendor/lib64/hw/vulkan.mali.so|f317d4781c8090287cfb3d0de3ecff4521210b01
+vendor/lib64/libged.so|5f668b5f98c995bc4ea35d4da10b5b03715b10f5
+vendor/lib64/libgpud.so|6d27c3fd402b7239f46307c86b7893595aede782|851c45fb218ebd449cbdfdaa877662435e83c31e
+
 # Media
 vendor/bin/vpud
 vendor/etc/init/vpud.rc
@@ -1174,28 +1171,28 @@ vendor/lib64/AVCSecureVdecCA.so
 vendor/lib64/HEVCSecureVdecCA.so
 vendor/lib64/VP9SecureVdecCA.so
 vendor/lib64/libAVCSecureVencCA.so
-
-# Media (Codec2)
-vendor/bin/hw/android.hardware.media.c2@1.2-mediatek-64b
-vendor/etc/init/android.hardware.media.c2@1.2-mediatek.rc:vendor/etc/init/android.hardware.media.c2@1.2-mediatek-64b.rc
-vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-extended-seccomp-policy
-vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-mediatek-seccomp-policy
-vendor/etc/vintf/manifest/manifest_media_c2_V1_1_default.xml:vendor/etc/vintf/manifest/manifest_media_c2_V1_2_default.xml
-vendor/lib64/libcodec2_mtk_c2store.so
-vendor/lib64/libcodec2_mtk_vdec.so
-vendor/lib64/libcodec2_mtk_venc.so
-vendor/lib64/libcodec2_vpp_qt_plugin.so
-vendor/lib64/libcodec2_vpp_rs_plugin.so
 vendor/lib64/libformatter.so
+
+# Media (Codec2) - from gold missi-user 15 AP3A.240905.015.A2 OS3.0.6.0.VNQMIXM release-keys
+vendor/bin/hw/android.hardware.media.c2-mediatek-64b|f4c50b400f0df23049f5f0efc450bbcc79042111
+vendor/etc/init/android.hardware.media.c2-mediatek.rc:vendor/etc/init/android.hardware.media.c2-mediatek-64b.rc|1ffe1a49a2c75669610e620b3c380f27db5f739a|13fc83667fcc3c7d82bbd5dd8bcb4b28bf92c675
+vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-extended-seccomp-policy|880d724985614626dfd3bc64f2bde1b32e9b5268|5e6b1ddaa91bbe21808efe1250dfc0c11d1a5ffb
+vendor/etc/seccomp_policy/android.hardware.media.c2@1.2-mediatek-seccomp-policy|cd921bca315b72af91703978dd0d536325f1278a
+vendor/etc/vintf/manifest/manifest_media_c2_default.xml|949caf76ef5a13b32f0bc4c5b8aebadb08215ca3
+vendor/lib64/libcodec2_fsr.so|e64a21f787aef2c7c7c49ff31323976bfeeae026|852c70ac0ff87112cd024f6286deaffcd6dbf6a1
+vendor/lib64/libcodec2_mtk_c2store.so|8b0f11da8384347989cb5c3b45f693255e7a2f8f
+vendor/lib64/libcodec2_mtk_vdec.so|85ac194c4115d0fa3af50ebf3388c51f7d003d40|70dc5e12b430ae1076ae94ae6f08d97339041085
+vendor/lib64/libcodec2_mtk_venc.so|db7dbccfa5a4bfc5064671e9760852b5ae95a5a9|71417ba0c31ba2f4350cb39394d3fa2fae0b1be6
+vendor/lib64/libcodec2_vpp_fa_plugin.so|4fd8563659c342638f6b29276b982a61ecd5d163
+vendor/lib64/libcodec2_vpp_mi_plugin.so|e997df644105fa989fd9a07f23e4fbd49daaef8b
+vendor/lib64/libcodec2_vpp_qt_plugin.so|616a07fba9d7e5d632e36ebcb07a33206186638e
+vendor/lib64/libcodec2_vpp_rs_plugin.so|fd1376684f6d059597595d83a165ed665a782606
 
 # NVRAM
 vendor/bin/hw/vendor.mediatek.hardware.nvram@1.1-service
 vendor/bin/nvram_daemon
 vendor/etc/init/nvram_daemon.rc
 vendor/etc/init/vendor.mediatek.hardware.nvram@1.1-sevice.rc
-vendor/lib/libfile_op.so
-vendor/lib/libnvram.so
-vendor/lib/libnvram_sec.so
 vendor/lib64/hw/vendor.mediatek.hardware.nvram@1.1-impl.so
 vendor/lib64/libconnfem.so
 vendor/lib64/libcustom_nvram.so
@@ -1229,8 +1226,6 @@ vendor/lib64/vendor.mediatek.hardware.apuware.utils@2.0.so
 # Radio
 vendor/bin/ccci_mdinit
 vendor/bin/ccci_rpcd
-vendor/bin/gsm0710muxd
-vendor/bin/hw/mtkfusionrild
 vendor/etc/ecc_list.xml
 vendor/etc/ecc_list_OP01.xml
 vendor/etc/ecc_list_OP02.xml
@@ -1244,7 +1239,6 @@ vendor/etc/ecc_list_preference.xml
 vendor/etc/init/gsm0710muxd.rc
 vendor/etc/init/init.cccimdinit.rc
 vendor/etc/init/init.cccirpcd.rc
-vendor/etc/init/mtkrild.rc
 vendor/etc/special_pws_channel.xml
 vendor/etc/vendor-apns-conf.xml
 vendor/etc/virtual-spn-conf-by-efgid1.xml
@@ -1252,39 +1246,134 @@ vendor/etc/virtual-spn-conf-by-efpnn.xml
 vendor/etc/virtual-spn-conf-by-efspn.xml
 vendor/etc/virtual-spn-conf-by-imsi.xml
 vendor/lib/libaedv.so
-vendor/lib/libmtkcutils.so
-vendor/lib/libmtkproperty.so
-vendor/lib/libmtkrillog.so
-vendor/lib64/libcares_naptr.so
-vendor/lib64/libcarrierconfig.so
 vendor/lib64/libccci_util.so
-vendor/lib64/libmipc.so
 vendor/lib64/libmnetlink_v104.so
-vendor/lib64/libmtk-fusion-ril-prop-vsim.so
-vendor/lib64/libmtk-ril.so
-vendor/lib64/libmtkares.so
 vendor/lib64/libmtkconfig.so
 vendor/lib64/libmtkconfigutils.so
 vendor/lib64/libmtkcutils.so
 vendor/lib64/libmtkhardware_legacy.so
-vendor/lib64/libmtkmipc-ril.so
 vendor/lib64/libmtknetcap.so
 vendor/lib64/libmtknetutils.so
 vendor/lib64/libmtkproperty.so
 vendor/lib64/libmtkrillog.so
-vendor/lib64/libmtkrilutils.so
 vendor/lib64/libmtksysutils.so
 vendor/lib64/libmtktinyxml.so
-vendor/lib64/libmtkutils.so
-vendor/lib64/libratconfig.so
-vendor/lib64/librilfusion.so
 vendor/lib64/libstorage_otp.so
 vendor/lib64/libsysenv.so
-vendor/lib64/libtrm.so
-vendor/lib64/libvia-ril.so
-vendor/lib64/libviamipc-ril.so
 vendor/lib64/libwpfa.so
-vendor/lib64/vendor.mediatek.hardware.mtkradioex@3.0.so
+
+# Radio (Modem CA certificates)
+vendor/etc/md/cacerts/ikev2/DigiCertGlobalRootCA.crt
+vendor/etc/md/cacerts/ikev2/DigiCertGlobalRootG2.crt
+vendor/etc/md/cacerts/ikev2/DigiCertGlobalRootG3.crt
+vendor/etc/md/cacerts/ikev2/Entrust.net_Certification_Authority_2048.cer
+vendor/etc/md/cacerts/ikev2/EntrustRootCertificationAuthorityG2_root.crt
+vendor/etc/md/cacerts/ikev2/GeoTrust_PCA_G3_Root.der
+vendor/etc/md/cacerts/ikev2/GeoTrust_Primary_CA.der
+vendor/etc/md/cacerts/ikev2/GeoTrust_Primary_CA_G2_ECC.der
+vendor/etc/md/cacerts/ikev2/GlobalSign_root_CA.crt
+vendor/etc/md/cacerts/ikev2/LibertyGlobalEnterprise-Root-CA-G1.crt
+vendor/etc/md/cacerts/ikev2/Root-R3.cer
+vendor/etc/md/cacerts/ikev2/Root_CA_1003.crt
+vendor/etc/md/cacerts/ikev2/USERTrustRSACertificationAuthority.crt
+vendor/etc/md/cacerts/ikev2/VeriSignClass3G4.der
+vendor/etc/md/cacerts/ikev2/VeriSignClass3G5.der
+vendor/etc/md/cacerts/ikev2/VeriSignUniversalRootCertification.der
+vendor/etc/md/cacerts/ikev2/thawte.der
+vendor/etc/md/cacerts/tls/AAACertificateServices.crt
+vendor/etc/md/cacerts/tls/CertSignRootCA.cer
+vendor/etc/md/cacerts/tls/CertumCA.crt
+vendor/etc/md/cacerts/tls/CertumOrganizationValidationCASHA2.crt
+vendor/etc/md/cacerts/tls/CertumTrustedNetworkCA.crt
+vendor/etc/md/cacerts/tls/CyberTrustJapanPublicCAG3.crt
+vendor/etc/md/cacerts/tls/DigiCertGlobalRootCA.crt
+vendor/etc/md/cacerts/tls/DigiCertGlobalRootG2.crt
+vendor/etc/md/cacerts/tls/DigiCertSHA2SecureServerCA.crt
+vendor/etc/md/cacerts/tls/DomenySslDvCertificationAuthority.crt
+vendor/etc/md/cacerts/tls/EntrustCertificationAuthorityL1K.cer
+vendor/etc/md/cacerts/tls/EntrustRootCertificationAuthority.crt
+vendor/etc/md/cacerts/tls/EntrustRootCertificationAuthorityG2.crt
+vendor/etc/md/cacerts/tls/EntrustRootCertificationAuthorityG2_root.crt
+vendor/etc/md/cacerts/tls/GoDaddyClass2CertificationAuthority.cer
+vendor/etc/md/cacerts/tls/GoDaddyRootCertificateAuthorityG2.crt
+vendor/etc/md/cacerts/tls/GoDaddySecureCertificateAuthorityG2.crt
+vendor/etc/md/cacerts/tls/KPN_BV_PKIoverheid_Organisatie_Server_CA-G3_2019.cer
+vendor/etc/md/cacerts/tls/StaatDerNederlandenEVRootCA.crt
+vendor/etc/md/cacerts/tls/StaatderNederlandenOrganisatieServicesCA-G3.cer
+vendor/etc/md/cacerts/tls/StaatderNederlandenRootCA-G3.cer
+vendor/etc/md/cacerts/tls/USERTrustRSACertificationAuthority.crt
+
+# IMS - from gold missi-user 15 AP3A.240905.015.A2 OS3.0.6.0.VNQMIXM release-keys
+system_ext/bin/vtservice|21e520f34b4c8907272e5844be05718dd6e7db1a
+system_ext/etc/init/init.vtservice.rc|50a2249906edc06059b443513db47a2ddc0490dc
+system_ext/etc/sysconfig/com.mediatek.ims.config.xml|6899a013c6dfd293b616be7dde19b0f1455ce3a6
+system_ext/framework/mediatek-common.jar|59196f4c5d7b5195be6ebfa3d845fc57122d5a51
+system_ext/framework/mediatek-framework.jar|959ba94dd6f7c771251233937d538c18cd2dabff
+system_ext/framework/mediatek-ims-base.jar|22fe952d7d5ec6191c5409a1c6076e99c4187e52
+system_ext/framework/mediatek-ims-common.jar|e990f93721e97dd51dfe85ed2039b8452f6248ee
+system_ext/framework/mediatek-ims-extension-plugin.jar|faac633fafba868f5579cef233188799fa2f1403
+system_ext/framework/mediatek-telecom-common.jar|52e82ee8a6bece35937046d93c446879f80e50d5
+system_ext/framework/mediatek-telephony-base.jar|47446db413583a2051ba286b23dd8d0e9c020b73
+system_ext/framework/mediatek-telephony-common.jar|8d77b27d51b1cfa2538eef2a3ce12256d89fb8db
+system_ext/lib64/libcomutils.so|094b013e5acfe3575d3dc43f29bd73cf72ad0c6b
+system_ext/lib64/libimsma.so|135bd18a42a6b6f2ba229d3bf38994923c9c312b|d86d03f726783ef3b70be0efab244ebc13235084
+system_ext/lib64/libimsma_adapt.so|3c1d51f2203b86c11a0123454986ec41b37e426a
+system_ext/lib64/libimsma_rtp.so|e0378d8e99597eb9bcd3057dcc12f67d370b15e8
+system_ext/lib64/libimsma_socketwrapper.so|0e8cb5f32de6eddfe374ccf149460dfe9850da2c
+system_ext/lib64/libmtk_vt_service.so|0b2804d06b1b990522d33d2f58a55f13670b1d8e
+system_ext/lib64/libmtk_vt_wrapper.so|17a5eb06fe98f65765317ae128cdeeb8acc4f03d
+system_ext/lib64/libsignal.so|b37d2fbc8d7e93b3f377b9f636f1865077aa9718
+system_ext/lib64/libsink.so:system_ext/lib64/libsink-mtk.so;FIX_SONAME|43264556808b29ddf5088ab1eebabfcbb8bfeeb6|70095cc6f19e7fd37a6eb914953c094c7f3ef280
+system_ext/lib64/libsource.so|f16c51f301b75c20d2966620a6f5409a8181ff6b
+system_ext/lib64/libvcodec_cap.so|859bc26c76fcd046ef12dc8fb9b3271a0f1c6c8a
+system_ext/lib64/libvcodec_capenc.so|415f9bb9b523089d1a640d261479f561e9ef12a1
+system_ext/lib64/libvt_avsync.so|14938835ae9c9d070796988b9cc719247bd9b9da
+system_ext/lib64/vendor.mediatek.hardware.videotelephony-V1-ndk.so|797ce5497a2a5e032f0ec054f6d158b43a8c82e8
+system_ext/lib64/vendor.mediatek.hardware.videotelephony@1.0.so|2e343a53014720feb73246adcd787bdd748ed54a
+system_ext/priv-app/ImsService/ImsService.apk|f2c0851955154fbf5919775fc5203f33f0c2abbe|52b22025e53971082c84c30307a885a63b05eaf4
+vendor/bin/hw/vtservice_aidl|073e12775293a170ce4d5b9b7abb508590d5232e
+vendor/bin/ipsec_mon|210aac07ce8dab9addddde410743c58423eea211
+vendor/etc/init/init.vtservice_aidl.rc|b213670f1233b2bb585adde523e37856c2750705
+vendor/etc/init/ipsec_mon.rc|dc059be88fef0fbdfb6ba1b049bd9e6c6b140269
+vendor/lib64/hw/vendor.mediatek.hardware.videotelephony-impl.so|43db05c19eb5b22204001c9f98145d8e0bc28030
+vendor/lib64/vendor.mediatek.hardware.videotelephony-V1-ndk.so;MODULE_SUFFIX=_vendor|7a79b06c3573250c6c8618378d157377a178e7e4
+
+# Radio - from gold missi-user 15 AP3A.240905.015.A2 OS3.0.6.0.VNQMIXM release-keys
+vendor/bin/gsm0710muxd|73354dfbf49a8bb3de1c3cfbdb3723bbc7af07e5
+vendor/bin/hw/mtkfusionrild|cb00a3fa4882f1c8694209a9d72cb415bf542f1d
+vendor/etc/init/mtkrild.rc|c9a05eb175cead51f9d83634d7395a5c692ae3b6
+vendor/lib64/libcapctrl.so|b599f984816f584e56176f64d4550bc2d114ae57
+vendor/lib64/libcarrierconfig.so|f8ac78a284830af3645f9dce2d6935717a4a14ac
+vendor/lib64/libmipc.so|e75650b71e0de3f6680def8ab84af5baeb10035e
+vendor/lib64/libmtk-fusion-ril-prop-vsim.so|d3463b5081f7d0b89e54ef890f8ec7e42b92cad8
+vendor/lib64/libmtk-ril.so|a10315f48048d54f784c7f626356d5f1c4ea558a
+vendor/lib64/libmtkmipc-ril.so|71db6b3672dbd71fdda085bdd08df9c595af00a8
+vendor/lib64/libmtkrilutils.so|bde7fa2b8389dd2020ee72afc369ec11561ebea2
+vendor/lib64/libmtkutils.so|2baee2d3daebd49a06abbfe6925d7965652f8326
+vendor/lib64/libratconfig.so|c90112f5387d801575f89b359d1ce7198faa2cd3
+vendor/lib64/librilfusion.so|2035882aed5174758ed3ff49115d209965387df3
+vendor/lib64/libtrm.so|4a6c6f90f9b81c926792795e76f82b03a3e62c77
+vendor/lib64/libvia-ril.so|15d74f5db9b6c7d27b02f252dcb9a00419e702ac
+vendor/lib64/libviamipc-ril.so|82736db4e81bb28fb7ba975071126538d3ff1aef
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.assist-V2-ndk.so|0fa2e5f6e74fa166ed8856606870d9736726cbe1
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.atci-V1-ndk.so|fdad8743f9336f4d7ba45ddd225b40a618354082
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.cap-V1-ndk.so|17bd023348e1f204f74521fa63b8fddfa58da1f2
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.data-V3-ndk.so|f551fc5e359d8ef8340388419eda243590afc0a8
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.dch-V2-ndk.so|b48097649916cb900af5191cbaa9331efe9f4ac4
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.em-V1-ndk.so|eda5fb0a7a1c899bec5c910f4d958e90b52cac5e
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.ims-V2-ndk.so|4a94d159446506c96811bf65bf3972c46e404dc4
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.messaging-V1-ndk.so|99390f8a653391655b6a24daa8a77fa9b2ab6afb
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.modem-V3-ndk.so|cc8087b15c6bb00fcbfbd7a4f5a3e58973b6b2e4
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.mwi-V1-ndk.so|82ac7bba7a652d3deca6282cba4281a4594b8152
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.network-V1-ndk.so|be5edff61ed45fe1e8658f21efb611fca712b712
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.rcs-V2-ndk.so|5484c24c784676ff3ce100ff8e3b3d6fecd51726
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.rsu-V1-ndk.so|0db69f8be8cae271a77bb22fc9178ad0ab72ad66
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.se-V1-ndk.so|4bc0426058d364f453230a87a0bae22e8a4e4ac5
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.sim-V1-ndk.so|1614c160ace7dc093c9d6a954287ca82a93a6097
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.sim-V2-ndk.so|a601ced0eeb8e67093485185923fdf9e5d63eecd
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.smartratswitch-V1-ndk.so|00fcc94d81cfc42480735f27b3128ec0271157a3
+vendor/lib64/vendor.mediatek.hardware.mtkradioex.voice-V1-ndk.so|3fafcf302f5d168ca28abdc285281ee82b11bdfa
+vendor/lib64/vendor.mediatek.hardware.netdagent-V1-ndk.so|d7071bca65522c3276f90d98bbc287ad19229bb2
 
 # Sensors
 vendor/etc/elliptic_sensor.xml

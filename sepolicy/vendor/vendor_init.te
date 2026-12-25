@@ -10,3 +10,7 @@ set_prop(vendor_init, vendor_mtk_pq_prop)
 
 # Power
 rw_dir_file(vendor_init, sysfs_ged)
+
+# NVRAM
+set_prop(vendor_init, vendor_mtk_service_nvram_restore_prop)
+set_prop(vendor_init, vendor_mtk_service_nvram_init_prop)
